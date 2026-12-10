@@ -149,10 +149,11 @@ main:focus,#membership:focus,#charter:focus{outline:none}
 .charter{--c-bg:#161E1B;--c-ink:#F4F2EC;--c-muted:#B6BEB8;--c-line:#2C3632;background:var(--c-bg);color:var(--c-ink);padding:clamp(64px,8vw,112px) 0;border-block:1px solid var(--c-line);transition:background-color var(--t),border-color var(--t)}
 html[data-theme="dark"] .charter{--c-bg:#1B2320;--c-ink:#F2EFE9;--c-muted:#AEB8B2;--c-line:#35433D}
 .charter-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:20px;align-items:start;padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid var(--c-line)}
-.charter h2{grid-column:1 / 5}
+.charter-lead{grid-column:1 / 5;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.charter-seal{display:block;width:112px;height:112px;border-radius:50%;opacity:.94;filter:drop-shadow(0 8px 22px rgba(0,0,0,.35))}
 .charter .charter-statement{grid-column:5 / 13;margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.5vw,48px);line-height:1.16;text-wrap:balance}
 .articles{list-style:none;margin:0;padding:clamp(40px,4.5vw,60px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px;row-gap:40px}
-.articles .numeral{display:block;font-family:var(--serif);font-size:16px;line-height:1;color:var(--c-muted);margin-bottom:18px}
+.articles .numeral{display:block;font-family:var(--serif);font-size:32px;line-height:1;color:rgba(244,242,236,.62);margin-bottom:14px}
 .articles h3{font-size:25px;line-height:1.2;margin-bottom:10px}
 .articles p{margin:0;max-width:34ch;font-size:16px;line-height:1.65;color:var(--c-muted);text-wrap:pretty}
 
@@ -281,7 +282,9 @@ dialog.drawer{overflow-y:auto}
   .rail-inner{position:static}
   .book-grid{grid-template-columns:1fr}
   .book figure,.book-copy{grid-column:1 / -1;grid-row:auto}
-  .charter h2,.charter .charter-statement{grid-column:1 / -1}
+  .charter-lead,.charter .charter-statement{grid-column:1 / -1}
+  .charter-lead{flex-direction:row;align-items:center;justify-content:space-between;gap:16px}
+  .charter-seal{width:76px;height:76px}
   .articles{grid-template-columns:1fr;row-gap:40px}
   .articles p{max-width:48ch}
 }
@@ -396,7 +399,7 @@ dialog.drawer{overflow-y:auto}
   <section class="charter" id="charter" aria-labelledby="charter-title">
     <div class="wrap">
       <div class="charter-head">
-        <h2 class="sec-h" id="charter-title">The charter</h2>
+        <div class="charter-lead"><h2 class="sec-h" id="charter-title">The charter</h2><img class="charter-seal" src="images/charter-seal.png" alt="US Golf and Gambling Group crest" width="112" height="112" loading="lazy" decoding="async"></div>
         <p class="charter-statement">Golf is the game. Your character on the course is your reputation and that’s not a game.</p>
       </div>
       <ol class="articles">

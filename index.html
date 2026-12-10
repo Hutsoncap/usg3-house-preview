@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>USG³ | Join the group</title>
-<meta name="description" content="USG³ is the US Golf and Gambling Group. The $89 G3 Membership Bundle brings the hat, the pocket Book of Games, a personalized certificate, and a permanent member handle.">
+<meta name="description" content="USG³ is the US Golf and Gambling Group. The $89.95 G3 Membership Bundle brings the hat, the pocket Book of Games, a personalized certificate, and a permanent member handle.">
 <meta name="theme-color" content="#11151B">
 <script>(function(){var d=true;try{d=matchMedia('(prefers-color-scheme: dark)').matches;}catch(e){}var r=document.documentElement;r.setAttribute('data-theme',d?'dark':'light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#11151B':'#F7F6F2');})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="USG³">
 <meta property="og:title" content="USG³ | The group plays by the book">
-<meta property="og:description" content="For the love of golf, the pleasure of good company, and the stories that outlast the scorecard. One $89 bundle.">
+<meta property="og:description" content="For the love of golf, the pleasure of good company, and the stories that outlast the scorecard. One $89.95 bundle.">
 <meta property="og:url" content="https://usg3.com/">
 <meta property="og:image" content="images/links-dawn-still.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -368,7 +368,7 @@ dialog.drawer{overflow-y:auto}
     <div class="rail">
       <div class="rail-inner">
         <h2 id="bundle-title">G3 Membership Bundle</h2>
-        <p class="price">$89</p>
+        <p class="price">$89.95</p>
         <p class="once">One-time purchase. No subscription.</p>
         <ul class="includes">
           <li><p class="inc-title">US Golf and Gambling Group membership</p><p class="inc-desc">One-time lifetime standing, plus access to the members-only shop for future hats and drops.</p></li>
@@ -456,7 +456,7 @@ dialog.drawer{overflow-y:auto}
       <button type="button" class="mode" data-join-mode="gift" aria-pressed="false">This is a gift</button>
     </div>
     <div class="summary">
-      <div><span>G3 Membership Bundle</span><span class="num" id="d-price">$89</span></div>
+      <div><span>G3 Membership Bundle</span><span class="num" id="d-price">$89.95</span></div>
     </div>
     <div class="mode-panel" data-panel="redeem" hidden>
       <label for="gift-code">Gift code</label>
@@ -509,7 +509,7 @@ dialog.drawer{overflow-y:auto}
       <label for="redeem-email">Email</label>
       <div class="field plain"><input id="redeem-email" name="member_email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>
     </div>
-    <button class="btn btn-primary" type="submit" id="join-submit">Continue to checkout, $89</button>
+    <button class="btn btn-primary" type="submit" id="join-submit">Continue to checkout, $89.95</button>
     <p class="status" role="status" aria-live="polite"></p>
     <p class="redeem-switch"><button type="button" class="textlink" id="redeem-toggle">Have a gift code? Redeem it</button></p>
   </form>
@@ -1542,8 +1542,8 @@ class LiveHero extends Component {
     modesBar.hidden = mode === 'redeem';
     modesBar.querySelectorAll('.mode').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.joinMode === mode)));
     document.getElementById('d-join-title').textContent = mode === 'redeem' ? 'Redeem a gift' : 'Join the group';
-    dPrice.textContent = mode === 'redeem' ? 'Paid by gift' : '$89';
-    joinBtn.textContent = mode === 'redeem' ? 'Claim membership' : 'Continue to checkout, $89';
+    dPrice.textContent = mode === 'redeem' ? 'Paid by gift' : '$89.95';
+    joinBtn.textContent = mode === 'redeem' ? 'Claim membership' : 'Continue to checkout, $89.95';
     redeemToggle.textContent = mode === 'redeem' ? 'Buying a membership instead? Join the group' : 'Have a gift code? Redeem it';
     status(joinForm, '');
     joinDrawer.scrollTop = 0;

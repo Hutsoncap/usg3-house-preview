@@ -6,6 +6,7 @@
 <title>USG³ | Join the group</title>
 <meta name="description" content="USG³ is the US Golf and Gambling Group. The $89 G3 Membership Bundle brings the hat, the pocket Book of Games, a personalized certificate, and a permanent member handle.">
 <meta name="theme-color" content="#11151B">
+<script>(function(){var d=true;try{d=matchMedia('(prefers-color-scheme: dark)').matches;}catch(e){}var r=document.documentElement;r.setAttribute('data-theme',d?'dark':'light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#11151B':'#F7F6F2');})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="USG³">
 <meta property="og:title" content="USG³ | The group plays by the book">
@@ -71,6 +72,13 @@ h1,h2,h3,a,p,li,span,legend,label,button,input{font-style:normal}
 .navlink{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;cursor:pointer;text-decoration:none;color:inherit;font:inherit;text-shadow:0 1px 10px rgba(0,0,0,0.45),0 0 2px rgba(0,0,0,0.25)}
 .navlink:hover{text-decoration:underline}
 .bar :focus-visible,.hero :focus-visible{outline-color:#FFFFFF}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin:0 -12px 0 -8px;padding:0;background:none;border:0;border-radius:0;color:#FFFFFF;cursor:pointer;opacity:.9;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45));transition:opacity .2s ease;-webkit-tap-highlight-color:transparent}
+.theme-btn svg{display:block}
+.theme-btn .ico-sun{display:none}
+html[data-theme="dark"] .theme-btn .ico-sun{display:block}
+html[data-theme="dark"] .theme-btn .ico-moon{display:none}
+@media (hover:hover){.theme-btn:hover{opacity:1}}
+.theme-btn:active{opacity:.6}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:700px;max-height:980px;overflow:hidden;color:var(--on-photo);background:linear-gradient(180deg,#2E3A4C 0%,#8C7F7C 44%,#4A4F45 58%,#2B2F28 100%);touch-action:pan-y}
@@ -89,10 +97,8 @@ html[data-theme="light"] .hero::before{opacity:0}
 .hero .offer{margin:12px 0 26px;font-size:15px;color:#FFFFFF}
 .hint{position:absolute;z-index:3;right:var(--gutter);bottom:24px;margin:0;font:400 13px/1.4 var(--font);color:#FFFFFF;opacity:.78;text-shadow:0 1px 10px rgba(0,0,0,.6);transition:opacity 1.2s ease;pointer-events:none}
 .hint.is-gone{opacity:0}
-.tod{display:none;position:absolute;z-index:3;right:var(--gutter);bottom:22px;align-items:center;min-height:44px;padding:0 16px;font:500 14px/1 var(--font);color:#FFFFFF;background:rgba(12,14,18,0.5);border:1px solid rgba(255,255,255,0.4);border-radius:0;cursor:pointer}
-.is-touch .tod{display:inline-flex}
 .is-touch .hint{display:none}
-.no-webgl #sky,.no-webgl .sky-zone,.no-webgl .hint,.no-webgl .tod{display:none!important}
+.no-webgl #sky,.no-webgl .sky-zone,.no-webgl .hint{display:none!important}
 .hero-down{position:absolute;z-index:4;left:50%;bottom:max(6px,calc(100% - 100svh + 6px));transform:translateX(-50%);display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#FFFFFF;opacity:.8;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55));transition:opacity .2s ease;-webkit-tap-highlight-color:transparent}
 .hero-down svg{display:block}
 @media (hover:hover){.hero-down:hover{opacity:1}}
@@ -217,6 +223,7 @@ dialog.drawer.is-shown{transform:translateX(0)}
 dialog.drawer::backdrop{background:var(--backdrop);opacity:0;transition:opacity .28s ease,overlay .28s allow-discrete,display .28s allow-discrete}
 dialog.drawer.is-shown::backdrop{opacity:1}
 .drawer-inner{display:flex;flex-direction:column;gap:14px;min-height:100%;padding:24px 28px 32px}
+.drawer-head h2:focus{outline:none}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px}
 .drawer h2{font-size:32px;line-height:1.1}
 .close{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;font-size:14px;text-decoration:underline;text-underline-offset:0.22em;cursor:pointer;color:var(--ink)}
@@ -241,13 +248,37 @@ dialog.drawer.is-shown::backdrop{opacity:1}
 .field-err:empty{display:none}
 .send-date input[aria-invalid=true]{border-color:var(--unavail)}
 
+/* bundle breakdown */
+.includes li{padding:16px 0}
+.inc-title{margin:0;font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.25;color:var(--ink)}
+.inc-desc{margin:5px 0 0;max-width:44ch;font-size:15px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.rail fieldset{margin:32px 0 32px}
+
+/* unified join drawer */
+dialog.drawer{overflow-y:auto}
+.drawer [hidden]{display:none!important}
+.modes{display:flex;gap:28px;border-bottom:1px solid var(--border)}
+.mode{position:relative;min-height:44px;padding:0 0 2px;background:none;border:0;font-family:var(--serif);font-weight:500;font-size:20px;color:var(--muted);cursor:pointer;transition:color var(--t)}
+.mode::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:transparent}
+.mode[aria-pressed=true]{color:var(--ink)}
+.mode[aria-pressed=true]::after{background:var(--ink)}
+@media (hover:hover){.mode:hover{color:var(--ink)}}
+.mode-panel{display:flex;flex-direction:column;gap:10px}
+.drawer .dcolors{margin:4px 0 6px}
+.drawer .dcolors legend{margin-bottom:8px}
+.drawer .mode-panel label{margin-top:6px}
+.drawer .mode-panel .avail{margin-top:0}
+.gift-intro{font-size:15px;line-height:1.55}
+.field.area{align-items:stretch}
+.field.area textarea{flex:1;min-width:0;padding:12px 14px;border:0;background:transparent;color:var(--ink);font:400 16px/1.45 var(--font);outline:none;resize:vertical}
+.redeem-switch{margin-top:4px;text-align:center}
+.textlink{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:0.22em;cursor:pointer}
+
 @media (max-width:960px){
   .buy{grid-template-columns:1fr}
   .buy-media{min-height:0;height:clamp(420px,68vw,640px)}
   .rail{padding-top:32px;padding-bottom:56px}
   .rail-inner{position:static}
-  .rail .includes{order:5;margin-top:36px}
-  .rail .handle{order:6}
   .book-grid{grid-template-columns:1fr}
   .book figure,.book-copy{grid-column:1 / -1;grid-row:auto}
   .charter h2,.charter .charter-statement{grid-column:1 / -1}
@@ -258,6 +289,10 @@ dialog.drawer.is-shown::backdrop{opacity:1}
   .bar{padding:10px var(--gutter)}
   .mark{font-size:21px}
   .bar nav{gap:14px;font-size:15px}
+.bar nav,.bar nav > *,.mark{white-space:nowrap}
+@media (max-width:600px){.bar{padding-left:16px;padding-right:8px;gap:10px} .bar nav{gap:12px} .theme-btn{width:32px;margin:0 0 0 -8px}}
+@media (max-width:360px){.bar{padding-left:12px;padding-right:6px;gap:8px} .bar nav{gap:8px;font-size:13.5px} .mark{font-size:18px} .theme-btn{width:30px;margin:0 0 0 -6px}}
+@media (max-width:340px){.bar{padding-left:10px;padding-right:6px;gap:6px} .bar nav{gap:7px;font-size:13px} .mark{font-size:17px} .theme-btn{width:28px;margin:0 0 0 -5px}}
   .hero{min-height:min(620px,100svh)}
   .hero h1{font-size:44px}
   .hero p{font-size:16px}
@@ -284,10 +319,8 @@ dialog.drawer.is-shown::backdrop{opacity:1}
   .when-opts{gap:20px}
   .when{margin-top:4px}
   fieldset.when{margin-bottom:0}
-  .drawer-inner button[type=submit]{position:sticky;bottom:12px;z-index:2;margin-top:24px}
   dialog.drawer{transform:translateY(100%)}
 }
-@media (max-width:360px){ .bar nav{gap:10px;font-size:14px} .mark{font-size:19px} }
 @media (max-height:500px) and (orientation:landscape){
   .hero{min-height:0;height:100svh;max-height:none}
   .bar{padding-top:4px;padding-bottom:4px}
@@ -295,7 +328,7 @@ dialog.drawer.is-shown::backdrop{opacity:1}
   .hero h1{font-size:34px}
   .hero p{margin-top:8px;font-size:14px;line-height:1.45}
   .hero .offer{margin:6px 0 12px;font-size:13px}
-  .hint,.tod{display:none!important}
+  .hint{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
@@ -309,6 +342,7 @@ dialog.drawer.is-shown::backdrop{opacity:1}
     <a class="navlink" href="#membership">Membership</a>
     <a class="navlink" href="#charter">The charter</a>
     <button class="navlink" type="button" data-open="d-signin">Member sign in</button>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to light mode"><svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.4v2.1M12 19.5v2.1M2.4 12h2.1M19.5 12h2.1M5.2 5.2l1.5 1.5M17.3 17.3l1.5 1.5M5.2 18.8l1.5-1.5M17.3 6.7l1.5-1.5"/></svg><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8z"/></svg></button>
   </nav>
 </header>
 
@@ -318,12 +352,10 @@ dialog.drawer.is-shown::backdrop{opacity:1}
     <canvas id="sky" data-links-sky role="img" aria-label="A coastal links golf course with a flagstick, lit by a sun and moon you can move"></canvas>
     <div class="sky-zone" id="sky-zone" tabindex="0" role="slider" aria-label="Time of day" aria-valuemin="0" aria-valuemax="100" aria-valuenow="31" aria-valuetext="Dawn"></div>
     <div class="hint" id="hint">Drag the sky to move the sun and moon</div>
-    <button class="tod" id="tod" type="button">Show daylight</button>
     <a class="hero-down" href="#membership" aria-label="Scroll to membership"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 8.25 11 14.75 17.5 8.25" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="hero-copy">
       <h1 id="hero-title">The group plays by the book</h1>
       <p>For the love of golf, the pleasure of good company, and the stories that outlast the scorecard.</p>
-      <p class="offer">$89 one-time membership: hat, pocket Book of Games, and your permanent handle.</p>
       <a class="btn btn-light" href="#membership">Join the group</a>
     </div>
   </section>
@@ -338,6 +370,13 @@ dialog.drawer.is-shown::backdrop{opacity:1}
         <h2 id="bundle-title">G3 Membership Bundle</h2>
         <p class="price">$89</p>
         <p class="once">One-time purchase. No subscription.</p>
+        <ul class="includes">
+          <li><p class="inc-title">US Golf and Gambling Group membership</p><p class="inc-desc">One-time lifetime standing, plus access to the members-only shop for future hats and drops.</p></li>
+          <li><p class="inc-title">The G3 hat</p><p class="inc-desc">Crossed-clubs G³ embroidery, in Blue, White, or Green.</p></li>
+          <li><p class="inc-title">The pocket Book of Games</p><p class="inc-desc">A printed pocket book holding roughly a dozen golf games that never appear online.</p></li>
+          <li><p class="inc-title">Personalized physical certificate</p><p class="inc-desc">Printed with your name and member handle.</p></li>
+          <li><p class="inc-title">Your permanent <span class="hn">@handle</span></p><p class="inc-desc">Chosen at checkout, locked to you, and never reissued.</p></li>
+        </ul>
         <fieldset>
           <legend>Hat color</legend>
           <div class="swatches">
@@ -347,17 +386,8 @@ dialog.drawer.is-shown::backdrop{opacity:1}
           </div>
           <p class="note" id="color-note" aria-live="polite">Forest green with white embroidery.</p>
         </fieldset>
-        <ul class="includes">
-          <li>Membership in the US Golf and Gambling Group</li>
-          <li>G3 hat with crossed-clubs G³ embroidery, in Blue, White, or Green</li>
-          <li>A personalized physical certificate with your name and handle</li>
-          <li>The pocket-sized Book of Games, roughly a dozen games</li>
-          <li>A permanent, locked member handle</li>
-          <li>Access to the members-only shop: extra hats, apparel, and future drops</li>
-        </ul>
-        <p class="handle">Choose your handle at checkout, receive your kit, and unlock the members-only shop for future drops. Handles are permanent and never reissued.</p>
         <button class="btn btn-primary" type="button" data-open="d-join">Join the group</button>
-        <button class="gift" type="button" data-open="d-gift">Gift a membership</button>
+        <button class="gift" type="button" data-open="d-join" data-join-mode="gift">Gift a membership</button>
         <p class="gift-note">Give the bundle to a partner or friend. They pick their own permanent handle when they redeem, and you can send it now or on a date you choose.</p>
       </div>
     </div>
@@ -418,46 +448,70 @@ dialog.drawer.is-shown::backdrop{opacity:1}
   <a href="mailto:info@usg3.com">info@usg3.com</a>
 </footer>
 
-<dialog class="drawer" id="d-join" aria-labelledby="d-join-title">
+<dialog class="drawer" id="d-join" aria-labelledby="d-join-title" data-mode="self">
   <form class="drawer-inner" id="f-join" novalidate>
     <div class="drawer-head"><h2 id="d-join-title">Join the group</h2><button class="close" type="button" data-close>Close</button></div>
-    <div class="summary">
-      <div><span>G3 Membership Bundle</span><span class="num">$89</span></div>
-      <div><span>Hat color</span><span data-color-label>Green</span></div>
+    <div class="modes" id="join-modes" role="group" aria-label="Purchase type">
+      <button type="button" class="mode" data-join-mode="self" aria-pressed="true">For myself</button>
+      <button type="button" class="mode" data-join-mode="gift" aria-pressed="false">This is a gift</button>
     </div>
-    <label for="handle">Your permanent handle</label>
-    <div class="field"><span aria-hidden="true">@</span><input id="handle" name="handle" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="yourname" aria-describedby="handle-avail handle-help" autofocus></div>
-    <p class="avail" id="handle-avail" data-state="empty" aria-live="polite"></p>
-    <p class="help" id="handle-help">Use 3 to 20 letters, numbers, or underscores. Your handle locks permanently at checkout and is never reissued.</p>
-    <button class="btn btn-primary" type="submit" disabled>Continue to checkout</button>
-    <p class="status" role="status" aria-live="polite"></p>
-  </form>
-</dialog>
-
-<dialog class="drawer" id="d-gift" aria-labelledby="d-gift-title">
-  <form class="drawer-inner" id="f-gift" novalidate>
-    <div class="drawer-head"><h2 id="d-gift-title">Gift a membership</h2><button class="close" type="button" data-close>Close</button></div>
-    <p>The bundle ships with a redemption card. Your recipient picks their own permanent handle when they redeem, so you never have to guess it.</p>
     <div class="summary">
-      <div><span>G3 Membership Bundle</span><span class="num">$89</span></div>
-      <div><span>Hat color</span><span data-color-label>Green</span></div>
+      <div><span>G3 Membership Bundle</span><span class="num" id="d-price">$89</span></div>
     </div>
-    <label for="gift-name">Recipient’s name, for the card</label>
-    <div class="field plain"><input id="gift-name" name="recipient" autocomplete="off" placeholder="First and last name" autofocus></div>
-    <fieldset class="when">
-      <legend>When to send</legend>
-      <div class="when-opts">
-        <label class="when-opt"><input type="radio" name="when" value="now" checked>Send immediately</label>
-        <label class="when-opt"><input type="radio" name="when" value="date">Schedule a date</label>
+    <div class="mode-panel" data-panel="redeem" hidden>
+      <label for="gift-code">Gift code</label>
+      <div class="field plain"><input id="gift-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="G3-XXXX-XXXX" aria-describedby="code-status"></div>
+      <p class="avail" id="code-status" data-state="empty" aria-live="polite"></p>
+    </div>
+    <fieldset class="dcolors">
+      <legend>Hat color</legend>
+      <div class="swatches">
+        <div class="swatch"><input type="radio" name="dcolor" id="dc-blue" value="blue"><label for="dc-blue"><span class="dot" style="background:var(--swatch-blue)"></span>Blue</label></div>
+        <div class="swatch"><input type="radio" name="dcolor" id="dc-white" value="white"><label for="dc-white"><span class="dot" style="background:var(--swatch-white)"></span>White</label></div>
+        <div class="swatch"><input type="radio" name="dcolor" id="dc-green" value="green" checked><label for="dc-green"><span class="dot" style="background:var(--swatch-green)"></span>Green</label></div>
       </div>
-      <div class="send-date" id="send-date" hidden>
-        <label for="gift-date">Send on</label>
-        <input type="date" id="gift-date" name="send_date" aria-describedby="gift-date-err">
-        <p class="field-err" id="gift-date-err" aria-live="polite"></p>
-      </div>
+      <p class="note" data-color-note aria-live="polite">Forest green with white embroidery.</p>
     </fieldset>
-    <button class="btn btn-primary" type="submit">Continue to checkout</button>
+    <div class="mode-panel" data-panel="self redeem">
+      <label for="handle">Your permanent handle</label>
+      <div class="field"><span aria-hidden="true">@</span><input id="handle" name="handle" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="yourname" aria-describedby="handle-avail handle-help"></div>
+      <p class="avail" id="handle-avail" data-state="empty" aria-live="polite"></p>
+      <p class="help" id="handle-help">Use 3 to 20 letters, numbers, or underscores. Your handle locks permanently at checkout and is never reissued.</p>
+    </div>
+    <div class="mode-panel" data-panel="self">
+      <label for="join-email">Email</label>
+      <div class="field plain"><input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>
+    </div>
+    <div class="mode-panel" data-panel="gift" hidden>
+      <p class="gift-intro">The bundle ships with a redemption card and a one-time gift code. Your recipient picks their own permanent handle when they redeem.</p>
+      <label for="gift-name">Recipient’s name, for the card</label>
+      <div class="field plain"><input id="gift-name" name="recipient" autocomplete="off" placeholder="First and last name"></div>
+      <label for="gift-email">Recipient’s email</label>
+      <div class="field plain"><input id="gift-email" name="recipient_email" type="email" autocomplete="off" inputmode="email" placeholder="them@example.com"></div>
+      <fieldset class="when">
+        <legend>When to send</legend>
+        <div class="when-opts">
+          <label class="when-opt"><input type="radio" name="when" value="now" checked>Send immediately</label>
+          <label class="when-opt"><input type="radio" name="when" value="date">Schedule a date</label>
+        </div>
+        <div class="send-date" id="send-date" hidden>
+          <label for="gift-date">Send on</label>
+          <input type="date" id="gift-date" name="send_date" aria-describedby="gift-date-err">
+          <p class="field-err" id="gift-date-err" aria-live="polite"></p>
+        </div>
+      </fieldset>
+      <label for="gift-note">Note, optional</label>
+      <div class="field plain area"><textarea id="gift-note" name="note" rows="3" maxlength="240" placeholder="A few words for the card"></textarea></div>
+    </div>
+    <div class="mode-panel" data-panel="redeem" hidden>
+      <label for="redeem-name">Your name, for the certificate</label>
+      <div class="field plain"><input id="redeem-name" name="member_name" autocomplete="name" placeholder="First and last name"></div>
+      <label for="redeem-email">Email</label>
+      <div class="field plain"><input id="redeem-email" name="member_email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>
+    </div>
+    <button class="btn btn-primary" type="submit" id="join-submit">Continue to checkout, $89</button>
     <p class="status" role="status" aria-live="polite"></p>
+    <p class="redeem-switch"><button type="button" class="textlink" id="redeem-toggle">Have a gift code? Redeem it</button></p>
   </form>
 </dialog>
 
@@ -642,8 +696,8 @@ float poleShadow(vec3 p, vec3 L, float mist){
 void main(){
   vec2 uv = (gl_FragCoord.xy * 2. - uRes) / uRes.y;
   float sy = uSun.y;
-  day = smoothstep(.02, .30, sy); tw = smoothstep(-.13, .03, sy); night = 1. - tw; moonI = night * .62 * smoothstep(-.01, .09, uMoon.y);
-  sunCol = mix(mix(vec3(1., .52, .26), vec3(1., .42, .18), uDusk), vec3(1., .93, .82), smoothstep(0., .28, sy));
+  day = smoothstep(.055, .12, sy); tw = smoothstep(-.13, .03, sy); night = 1. - tw; moonI = night * .62 * smoothstep(-.01, .09, uMoon.y);
+  sunCol = mix(mix(vec3(1., .52, .26), vec3(1., .42, .18), uDusk), vec3(1., .93, .82), smoothstep(.0, .17, sy));
   sunI = smoothstep(-.02, .12, sy) * (.55 + .45 * day);
   vec3 fw = normalize(uFw); vec3 rt = normalize(vec3(-fw.z, 0., fw.x)); vec3 up = cross(rt, fw);
   vec3 ro = uRo; vec3 rd = normalize(uv.x * rt + uv.y * up + 3.6 * fw);
@@ -1113,7 +1167,7 @@ class Component extends DCLogic {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cw, ch); gl.useProgram(this.post.p);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.uniform1i(u.uTex, 0);
     gl.uniform2f(u.uRes, cw, ch); gl.uniform1f(u.uT, this.time);
-    gl.uniform1f(u.uDay, LINKS_GEO.ss(0.02, 0.30, sun[1]));
+    gl.uniform1f(u.uDay, LINKS_GEO.ss(0.055, 0.12, sun[1]));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     this.ema += (dt * 1000 - this.ema) * 0.05; this.fc++;
     if (this.fc % 90 === 0) {
@@ -1203,7 +1257,10 @@ class LiveHero extends Component {
 (() => {
   const root = document.documentElement;
   const hero = document.getElementById('hero'), hint = document.getElementById('hint');
-  const zone = document.getElementById('sky-zone'), tod = document.getElementById('tod');
+  const zone = document.getElementById('sky-zone'), themeBtn = document.getElementById('theme-btn');
+  const sysDark = matchMedia('(prefers-color-scheme: dark)');
+  const skyFor = (dark) => dark ? -9 : 7;
+  let manualTheme = false;
   const cv = document.getElementById('sky'), themeMeta = document.querySelector('meta[name="theme-color"]');
   if (matchMedia('(hover: none)').matches) root.classList.add('is-touch');
   const c = new LiveHero(); c.cv = cv;
@@ -1212,7 +1269,7 @@ class LiveHero extends Component {
   const setTheme = (el) => {
     const t = el >= 2 ? 'light' : 'dark';
     if (root.dataset.theme !== t) { root.dataset.theme = t; themeMeta.setAttribute('content', t === 'light' ? '#F7F6F2' : '#11151B'); }
-    tod.textContent = t === 'light' ? 'Show night' : 'Show daylight';
+    themeBtn.setAttribute('aria-label', t === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
   };
   const sync = (el) => {
     zone.setAttribute('aria-valuenow', String(Math.round((el + 10.5) / 30.5 * 100)));
@@ -1227,13 +1284,13 @@ class LiveHero extends Component {
     if (e.pointerType === 'touch') {
       if (touchId !== null || !touchSky(e)) return;
       h.downRoot(e);
-      if (c.drag) { touchId = e.pointerId; fade(); }
+      if (c.drag) { touchId = e.pointerId; manualTheme = true; fade(); }
       return;
     }
     if (e.button !== 0) return;
     if (e.target.closest('a, button')) return;
     h.downRoot(e);
-    if (c.drag) { fade(); e.preventDefault(); root.classList.add('dragging-sky'); window.getSelection()?.removeAllRanges(); }
+    if (c.drag) { manualTheme = true; fade(); e.preventDefault(); root.classList.add('dragging-sky'); window.getSelection()?.removeAllRanges(); }
   });
   const endSkySelect = () => { root.classList.remove('dragging-sky'); window.getSelection()?.removeAllRanges(); };
   window.addEventListener('pointerup', endSkySelect);
@@ -1262,9 +1319,10 @@ class LiveHero extends Component {
     else if (e.key === 'Home') v = -10.5;
     else if (e.key === 'End') v = 20;
     if (v === null) return;
-    e.preventDefault(); c.setSun(v); fade();
+    manualTheme = true; e.preventDefault(); c.setSun(v); fade();
   });
-  tod.addEventListener('click', () => c.setSun(c.elT >= 2 ? -9 : 7));
+  themeBtn.addEventListener('click', () => { manualTheme = true; c.setSun(c.elT >= 2 ? -9 : 7); });
+  sysDark.addEventListener('change', (e) => { if (!manualTheme) c.setSun(skyFor(e.matches)); });
   cv.addEventListener('webglcontextlost', (e) => {
     e.preventDefault(); c.paused = true;
     if (c.raf2) cancelAnimationFrame(c.raf2); c.raf2 = 0;
@@ -1275,6 +1333,7 @@ class LiveHero extends Component {
     root.classList.remove('no-webgl'); c.kick(4);
   });
   c.componentDidMount();
+  c.elv = c.elT = skyFor(sysDark.matches); c.kick(4);
   setTheme(c.elT); sync(c.elT);
   window.linksHero = c;
 })();
@@ -1297,7 +1356,7 @@ class LiveHero extends Component {
   const setImg = (el, v, key) => { el.src = v.src; el.alt = v.alt; el.dataset.color = key; };
   const swap = (key) => {
     const v = views[key]; const my = ++token;
-    note.textContent = v.note;
+    document.querySelectorAll('#color-note, [data-color-note]').forEach((n) => { n.textContent = v.note; });
     labels.forEach((l) => { l.textContent = v.label; });
     const apply = () => {
       if (my !== token) return;
@@ -1323,12 +1382,18 @@ class LiveHero extends Component {
     else if (pre.decode) pre.decode().then(apply, apply);
     else pre.addEventListener('load', apply, { once: true });
   };
-  document.querySelectorAll('input[name="color"]').forEach((el) => el.addEventListener('change', () => swap(el.value)));
+  const colorInputs = [...document.querySelectorAll('input[name="color"], input[name="dcolor"]')];
+  colorInputs.forEach((el) => el.addEventListener('change', () => {
+    if (!el.checked) return;
+    colorInputs.forEach((o) => { if (o !== el && o.value === el.value) o.checked = true; });
+    swap(el.value);
+  }));
 
   const openDrawer = (d) => {
     if (d.open) return;
     d.classList.remove('is-shown');
     d.showModal();
+    if (d.id === 'd-join') { const hd = d.querySelector('.drawer-head h2'); hd.setAttribute('tabindex', '-1'); hd.focus({ preventScroll: true }); }
     void d.offsetWidth;
     d.classList.add('is-shown');
   };
@@ -1342,6 +1407,7 @@ class LiveHero extends Component {
   document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', (e) => {
     e.preventDefault();
     const d = document.getElementById(b.dataset.open);
+    if (d && d.id === 'd-join') setJoinMode(b.dataset.joinMode || 'self');
     if (d) openDrawer(d);
   }));
   document.querySelectorAll('dialog.drawer').forEach((d) => {
@@ -1452,30 +1518,77 @@ class LiveHero extends Component {
     handleOk = state === 'available';
     avail.dataset.state = state;
     if (avail.textContent !== msg) avail.textContent = msg;
-    joinBtn.disabled = !handleOk;
   }
   handle.addEventListener('input', () => {
     const clean = handle.value.toLowerCase().replace(/[^a-z0-9_]/g, '');
     if (clean !== handle.value) handle.value = clean;
-    joinBtn.disabled = true;
     clearTimeout(availTimer);
     availTimer = setTimeout(checkHandle, 180);
   });
   const status = (f, msg, err) => { const s = f.querySelector('.status'); s.textContent = msg; if (err) s.dataset.state = 'error'; else delete s.dataset.state; };
-  document.getElementById('f-join').addEventListener('submit', (e) => {
+  // Unified Join drawer: For myself / This is a gift / Redeem a gift
+  const joinDrawer = document.getElementById('d-join');
+  const modesBar = document.getElementById('join-modes');
+  const redeemToggle = document.getElementById('redeem-toggle');
+  const dPrice = document.getElementById('d-price');
+  const codeInput = document.getElementById('gift-code'), codeStatus = document.getElementById('code-status');
+  const joinEmail = document.getElementById('join-email');
+  const giftEmail = document.getElementById('gift-email'), redeemEmail = document.getElementById('redeem-email');
+  const emailOk = (el) => !!el.value.trim() && el.checkValidity();
+  const codeOk = () => { const v = codeInput.value.trim().toUpperCase(); return v === 'USG3-DEMO' || /^G3-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(v); };
+  function setJoinMode(mode) {
+    joinDrawer.dataset.mode = mode;
+    joinDrawer.querySelectorAll('.mode-panel').forEach((pnl) => { pnl.hidden = !pnl.dataset.panel.split(' ').includes(mode); });
+    modesBar.hidden = mode === 'redeem';
+    modesBar.querySelectorAll('.mode').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.joinMode === mode)));
+    document.getElementById('d-join-title').textContent = mode === 'redeem' ? 'Redeem a gift' : 'Join the group';
+    dPrice.textContent = mode === 'redeem' ? 'Paid by gift' : '$89';
+    joinBtn.textContent = mode === 'redeem' ? 'Claim membership' : 'Continue to checkout, $89';
+    redeemToggle.textContent = mode === 'redeem' ? 'Buying a membership instead? Join the group' : 'Have a gift code? Redeem it';
+    status(joinForm, '');
+    joinDrawer.scrollTop = 0;
+  }
+  const joinForm = document.getElementById('f-join');
+  modesBar.querySelectorAll('.mode').forEach((b) => b.addEventListener('click', () => setJoinMode(b.dataset.joinMode)));
+  redeemToggle.addEventListener('click', () => {
+    const toRedeem = joinDrawer.dataset.mode !== 'redeem';
+    setJoinMode(toRedeem ? 'redeem' : 'self');
+    (toRedeem ? codeInput : handle).focus({ preventScroll: true });
+  });
+  codeInput.addEventListener('input', () => {
+    const v = codeInput.value.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    if (v !== codeInput.value) codeInput.value = v;
+    let st = 'empty', msg = '';
+    if (v) { if (codeOk()) { st = 'available'; msg = 'Gift code accepted.'; } else if (v.length >= 12) { st = 'taken'; msg = 'That gift code was not recognized.'; } }
+    codeStatus.dataset.state = st; codeStatus.textContent = msg;
+  });
+  joinForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    const mode = joinDrawer.dataset.mode;
+    const colorLabel = (document.querySelector('input[name="dcolor"]:checked') || {}).value || 'green';
+    const colorName = colorLabel.charAt(0).toUpperCase() + colorLabel.slice(1);
+    status(joinForm, '');
+    if (mode === 'gift') {
+      const when = joinForm.querySelector('input[name=when]:checked').value;
+      const dt = giftDate.value;
+      giftErr.textContent = ''; giftDate.removeAttribute('aria-invalid');
+      if (!emailOk(giftEmail)) { status(joinForm, 'Enter the recipient\u2019s email.', true); giftEmail.focus(); return; }
+      if (when === 'date' && (!dt || dt < giftDate.min)) { giftErr.textContent = !dt ? 'Choose the date to send the gift.' : 'Choose a date from tomorrow onward.'; giftDate.setAttribute('aria-invalid', 'true'); giftDate.focus(); giftErr.scrollIntoView({ block: 'nearest' }); return; }
+      if (when === 'date') { const d = new Date(dt + 'T00:00:00'); status(joinForm, 'Checkout opens next for the ' + colorName + ' hat. The redemption card is scheduled for ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '.'); }
+      else status(joinForm, 'Checkout opens next for the ' + colorName + ' hat. The redemption card ships with the bundle.');
+      return;
+    }
     clearTimeout(availTimer);
     checkHandle();
+    if (mode === 'redeem' && !codeOk()) { codeStatus.dataset.state = 'taken'; codeStatus.textContent = codeInput.value.trim() ? 'That gift code was not recognized.' : 'Enter the gift code from your email.'; codeInput.focus(); return; }
     if (!handleOk) { handle.focus(); return; }
-    status(e.target, '@' + handle.value + ' is held for you while checkout opens.');
-  });
-  document.getElementById('f-gift').addEventListener('submit', (e) => {
-    e.preventDefault(); const when = e.target.querySelector('input[name=when]:checked').value;
-      const dt = document.getElementById('gift-date').value;
-      status(e.target, ''); giftErr.textContent = ''; giftDate.removeAttribute('aria-invalid');
-      if (when === 'date' && (!dt || dt < giftDate.min)) { giftErr.textContent = !dt ? 'Choose the date to send the gift.' : 'Choose a date from tomorrow onward.'; giftDate.setAttribute('aria-invalid', 'true'); giftDate.focus(); giftErr.scrollIntoView({ block: 'nearest' }); return; }
-      if (when === 'date') { const d = new Date(dt + 'T00:00:00'); status(e.target, 'Checkout opens next. The redemption card is scheduled for ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '.'); }
-      else status(e.target, 'Checkout opens next. The redemption card ships with the bundle.');
+    if (mode === 'redeem') {
+      if (!emailOk(redeemEmail)) { status(joinForm, 'Enter your email.', true); redeemEmail.focus(); return; }
+      status(joinForm, 'Your gift is claimed. @' + handle.value + ' is your permanent handle, with the ' + colorName + ' hat.');
+      return;
+    }
+    if (!emailOk(joinEmail)) { status(joinForm, 'Enter your email.', true); joinEmail.focus(); return; }
+    status(joinForm, '@' + handle.value + ' is held for you while checkout opens for the ' + colorName + ' hat.');
   });
   document.getElementById('f-signin').addEventListener('submit', (e) => {
     e.preventDefault();

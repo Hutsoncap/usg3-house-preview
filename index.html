@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>US G3 | Join the group</title>
-<meta name="description" content="US G3 is a private golf society. One $89 membership brings the hat, the printed Book of Games, a Certificate of Membership, and a permanent member handle.">
+<title>USG³ | Join the group</title>
+<meta name="description" content="USG³ is the US Golf and Gambling Group. The $89 G3 Membership Bundle brings the hat, the pocket Book of Games, a personalized certificate, and a permanent member handle.">
 <meta name="theme-color" content="#11151B">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="US G3">
-<meta property="og:title" content="US G3 | The group plays by the book">
-<meta property="og:description" content="For the love of golf, the pleasure of good company, and the stories that outlast the scorecard. One $89 membership.">
+<meta property="og:site_name" content="USG³">
+<meta property="og:title" content="USG³ | The group plays by the book">
+<meta property="og:description" content="For the love of golf, the pleasure of good company, and the stories that outlast the scorecard. One $89 bundle.">
 <meta property="og:url" content="https://usg3.com/">
 <meta property="og:image" content="images/links-dawn-still.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,9 +28,6 @@
   --t:.55s ease;
   --on-photo:#FFFFFF;
   --on-photo-soft:rgba(255,255,255,0.88);
-  --swatch-blue:#1F2B45;
-  --swatch-white:#F1EEE6;
-  --swatch-green:#2F4A3C;
   --photo-btn-bg:#FFFFFF;
   --photo-btn-fg:#141413;
 }
@@ -40,7 +37,9 @@ html[data-theme="light"]{
   --cta-bg:#141413; --cta-fg:#F7F6F2; --cta-hover:#2B2B29; --field:#FFFFFF;
   --select-bg:#141413; --select-fg:#F7F6F2; --focus:#141413; --backdrop:rgba(20,20,19,0.45);
   --avail:#2B5B3F; --unavail:#9A3F30;
-  --ph:#EFEAE0; --ph-ink:#6E6A60;
+  --ph-ink:#4C493F; --ph-line:#8F8A7C; --ph-fill:rgba(255,255,255,0.34); --numeral:rgba(60,56,46,0.13);
+  --s1:#E7DCC6; --s2:#CDD8C9; --s3:#DDD1C6; --s4:#C8D3D5; --s5:#EFE6D0; --s6:#D6CCBC;
+  --dot-ring:#6F6C63; --swatch-blue:#1F2B45; --swatch-white:#F1EEE6; --swatch-green:#2F4A3C;
 }
 html[data-theme="dark"]{
   color-scheme:dark;
@@ -48,7 +47,9 @@ html[data-theme="dark"]{
   --cta-bg:#F2EFE9; --cta-fg:#11151B; --cta-hover:#FFFFFF; --field:#11151B;
   --select-bg:#F2EFE9; --select-fg:#11151B; --focus:#F2EFE9; --backdrop:rgba(5,7,10,0.62);
   --avail:#7CC497; --unavail:#E08A7A;
-  --ph:#1B222C; --ph-ink:#8E98A6;
+  --ph-ink:#B4BDC9; --ph-line:#5B6675; --ph-fill:rgba(255,255,255,0.035); --numeral:rgba(220,226,235,0.09);
+  --s1:#1C232D; --s2:#18262A; --s3:#251F20; --s4:#162630; --s5:#26231A; --s6:#221E27;
+  --dot-ring:#9AA4B1; --swatch-blue:#5B7FC4; --swatch-white:#F1EEE6; --swatch-green:#58966F;
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -58,6 +59,7 @@ img{display:block;max-width:100%;height:auto}
 ::selection{background:var(--select-bg);color:var(--select-fg)}
 a{color:inherit;text-underline-offset:0.22em;text-decoration-thickness:1px}
 button{font:inherit;color:inherit}
+input,select,textarea{font-family:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 h1,h2,h3{font-family:var(--serif);font-weight:400;font-style:normal;margin:0;text-wrap:balance}
 h1,h2,h3,a,p,li,span,legend,label,button,input{font-style:normal}
@@ -103,9 +105,9 @@ html[data-theme="light"] .hero::before{opacity:0}
 
 /* purchase */
 .buy{display:grid;grid-template-columns:3fr 2fr;background:var(--surface);transition:background-color var(--t)}
-.buy-media{position:relative;margin:0;background:#3a2c22;aspect-ratio:3/4;max-height:1100px;overflow:hidden}
-.buy-media img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-#preview-next{position:absolute;inset:0;opacity:0;transition:opacity .2s ease;pointer-events:none}
+.buy-media{position:relative;margin:0;background:#3a2c22;width:100%;min-height:640px;overflow:hidden}
+.buy-media img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 15%}
+#preview-next{opacity:0;transition:opacity .2s ease;pointer-events:none}
 #preview-next.is-on{opacity:1}
 .rail{padding:clamp(40px,7vw,104px) var(--gutter);background:var(--surface-2);align-self:stretch;transition:background-color var(--t)}
 .rail-inner{position:sticky;top:clamp(32px,6vh,72px);display:flex;flex-direction:column}
@@ -118,7 +120,7 @@ legend{padding:0;margin-bottom:12px;font-size:14px;color:var(--muted)}
 .swatch input{position:absolute;opacity:0;width:1px;height:1px}
 .swatch label{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 12px;border:1px solid var(--border);background:var(--field);font-size:15px;cursor:pointer;transition:border-color var(--t),background-color var(--t),color var(--t)}
 .swatch label:hover{border-color:var(--muted)}
-.swatch .dot{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(128,128,128,0.55)}
+.swatch .dot{width:16px;height:16px;flex:none;border-radius:50%;border:1.5px solid var(--dot-ring)}
 .swatch input:checked+label{border-color:var(--ink)}
 .swatch input:focus-visible+label{outline:2px solid var(--focus);outline-offset:3px}
 .note{margin:12px 0 0;min-height:1.5em;font-size:14px;color:var(--muted)}
@@ -128,38 +130,45 @@ legend{padding:0;margin-bottom:12px;font-size:14px;color:var(--muted)}
 .gift{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:8px;padding:0;background:none;border:0;font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:0.22em;cursor:pointer}
 .gift-note{margin:0;font-size:14px;color:var(--muted)}
 
-/* charter */
-.charter{background:var(--surface);padding:clamp(88px,11vw,160px) var(--gutter) 0;transition:background-color var(--t)}
-.charter-inner{max-width:1120px;margin:0 auto}
+/* shared container and section heading */
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(20px,5vw,56px)}
+.sec-h{font-size:clamp(32px,3.6vw,44px);line-height:1.1;letter-spacing:-0.005em}
 main:focus,#membership:focus,#charter:focus{outline:none}
-.charter-head{padding-bottom:clamp(36px,4vw,56px);border-bottom:1px solid var(--border)}
-.charter h2{font-size:19px;line-height:1.3;color:var(--muted);margin:0 0 20px}
-.charter .charter-statement{margin:0;max-width:34ch;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.22;color:var(--ink);text-wrap:balance}
-.articles{list-style:none;margin:0;padding:clamp(40px,4.5vw,60px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px;row-gap:44px}
-.articles .numeral{display:block;font-family:var(--serif);font-size:15px;line-height:1;color:var(--muted);margin-bottom:18px}
-.articles h3{font-size:25px;line-height:1.2;margin-bottom:10px}
-.articles p{margin:0;max-width:34ch;font-size:16px;line-height:1.65;color:var(--ink);text-wrap:pretty}
-.book{background:var(--surface);padding:clamp(88px,10vw,144px) var(--gutter) clamp(72px,9vw,128px);display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:32px;align-items:end;transition:background-color var(--t)}
-.book figure{margin:0;grid-column:1 / 9;grid-row:1}
-.book figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.book-copy{grid-column:9 / 13;grid-row:1}
-.book-copy p{margin:0;max-width:40ch;color:var(--muted);text-wrap:pretty}
 
-/* how it works */
-.how,.gallery{background:var(--surface);padding:clamp(80px,10vw,144px) var(--gutter) 0;transition:background-color var(--t)}
-.how-inner,.gallery-inner{max-width:1120px;margin:0 auto}
-.how h2,.gallery h2{font-size:19px;line-height:1.3;color:var(--muted);margin:0 0 clamp(24px,3vw,36px)}
-.steps{list-style:none;margin:0;padding:clamp(24px,2.6vw,32px) 0 0;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:40px;row-gap:36px;transition:border-color var(--t)}
-.steps .numeral{display:block;font-family:var(--serif);font-size:15px;line-height:1;color:var(--muted);margin-bottom:16px}
-.steps p{margin:0;max-width:24ch;font-family:var(--serif);font-size:22px;line-height:1.3;color:var(--ink);text-wrap:pretty}
+/* charter band */
+.charter{--c-bg:#161E1B;--c-ink:#F4F2EC;--c-muted:#B6BEB8;--c-line:#2C3632;background:var(--c-bg);color:var(--c-ink);padding:clamp(64px,8vw,112px) 0;border-block:1px solid var(--c-line);transition:background-color var(--t),border-color var(--t)}
+html[data-theme="dark"] .charter{--c-bg:#1B2320;--c-ink:#F2EFE9;--c-muted:#AEB8B2;--c-line:#35433D}
+.charter-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:20px;align-items:start;padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid var(--c-line)}
+.charter h2{grid-column:1 / 5}
+.charter .charter-statement{grid-column:5 / 13;margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.5vw,48px);line-height:1.16;text-wrap:balance}
+.articles{list-style:none;margin:0;padding:clamp(40px,4.5vw,60px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px;row-gap:40px}
+.articles .numeral{display:block;font-family:var(--serif);font-size:16px;line-height:1;color:var(--c-muted);margin-bottom:18px}
+.articles h3{font-size:25px;line-height:1.2;margin-bottom:10px}
+.articles p{margin:0;max-width:34ch;font-size:16px;line-height:1.65;color:var(--c-muted);text-wrap:pretty}
 
 /* gallery */
-.gallery-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
-.gallery-head h2{margin-bottom:clamp(24px,3vw,36px)}
-.slides{position:relative;aspect-ratio:3/2;background:var(--ph);border:1px solid var(--border);transition:background-color var(--t),border-color var(--t)}
-.slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
-.slide.is-active{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s}
-.slide .ph-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:clamp(18px,1.8vw,22px);color:var(--ph-ink)}
+.gallery{background:var(--surface);padding:clamp(72px,9vw,128px) 0 0;transition:background-color var(--t)}
+.gallery h2{margin:0 0 clamp(24px,3vw,36px)}
+.slides{position:relative;height:clamp(320px,48vw,540px);background:var(--s1);border:1px solid var(--border);overflow:hidden;touch-action:pan-y;transition:border-color var(--t)}
+.slides:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.slide{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:var(--just,center);padding:clamp(20px,3.4vw,44px);background:var(--tone,var(--s1));opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s,background-color var(--t)}
+.slide.is-active{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s,background-color var(--t)}
+.slide:nth-child(1){--tone:var(--s1);--ar:3/2;--just:center;--nside:left}
+.slide:nth-child(2){--tone:var(--s2);--ar:4/5;--just:flex-start;--nside:right}
+.slide:nth-child(3){--tone:var(--s3);--ar:1/1;--just:flex-end;--nside:left}
+.slide:nth-child(4){--tone:var(--s4);--ar:16/9;--just:flex-start;--nside:right}
+.slide:nth-child(5){--tone:var(--s5);--ar:3/4;--just:center;--nside:right}
+.slide:nth-child(6){--tone:var(--s6);--ar:4/3;--just:flex-end;--nside:left}
+.slide .big{position:absolute;bottom:clamp(6px,1.2vw,16px);font-family:var(--serif);font-weight:400;font-size:clamp(110px,15vw,210px);line-height:.8;color:var(--numeral);pointer-events:none;user-select:none}
+.slide:nth-child(odd) .big{left:clamp(16px,3vw,40px)}
+.slide:nth-child(even) .big{right:clamp(16px,3vw,40px)}
+.slide:nth-child(1) .big,.slide:nth-child(5) .big{left:auto;right:clamp(16px,3vw,40px)}
+.slide:nth-child(3) .big,.slide:nth-child(6) .big{left:clamp(16px,3vw,40px);right:auto}
+.slide:nth-child(5) .big{bottom:auto;top:clamp(10px,1.6vw,22px)}
+.frame{position:relative;z-index:1;height:72%;max-width:100%;aspect-ratio:var(--ar);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:clamp(16px,2vw,26px);border:1px solid var(--ph-line);background:var(--ph-fill);color:var(--ph-ink)}
+.frame .f-ratio{margin:0;font-size:13.5px;line-height:1.3}
+.frame .f-title{margin:6px 0 0;font-family:var(--serif);font-size:clamp(22px,2.3vw,30px);line-height:1.15;color:var(--ink)}
+.frame .f-brief{margin:0;max-width:34ch;font-size:14.5px;line-height:1.5;text-wrap:pretty}
 .gallery-foot{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-top:20px}
 .gallery-caption p{margin:0}
 .cap-title{font-family:var(--serif);font-size:24px;line-height:1.25;color:var(--ink)}
@@ -168,9 +177,17 @@ main:focus,#membership:focus,#charter:focus{outline:none}
 .gallery-nav button{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;background:none;border:0;font:400 15px/1 var(--font);color:var(--ink);text-decoration:underline;text-underline-offset:0.22em;cursor:pointer}
 .gal-count{min-width:52px;text-align:center;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 
+/* book */
+.book{background:var(--surface);padding:clamp(72px,9vw,128px) 0;transition:background-color var(--t)}
+.book-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:32px;align-items:end}
+.book figure{margin:0;grid-column:1 / 9;grid-row:1}
+.book figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.book-copy{grid-column:9 / 13;grid-row:1}
+.book-copy h2{margin-bottom:16px}
+.book-copy p{margin:0;max-width:40ch;color:var(--muted);text-wrap:pretty}
+
 /* membership additions */
 .once{margin:-26px 0 32px;font-size:15px;color:var(--muted)}
-.society{margin:0 0 28px;font-size:15px;color:var(--muted)}
 
 /* gift schedule */
 .when{margin:8px 0 0}
@@ -184,7 +201,6 @@ main:focus,#membership:focus,#charter:focus{outline:none}
 .send-date label{display:block;margin-bottom:8px}
 .send-date input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--border);background:var(--field);color:var(--ink);font:400 16px/1 var(--font);border-radius:0}
 .send-date input:focus{border-color:var(--ink);outline:none}
-#f-gift button[type=submit]{margin-top:24px}
 
 /* footer */
 footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px var(--gutter) 24px;border-top:1px solid var(--border);font-size:14px;color:var(--muted);background:var(--surface);transition:background-color var(--t),border-color var(--t),color var(--t)}
@@ -214,23 +230,25 @@ dialog.drawer.is-shown::backdrop{opacity:1}
 .avail{margin:12px 0 0;font-size:14.5px;line-height:1.5;min-height:1.5em;color:var(--muted)}
 .avail[data-state=available]{color:var(--avail)}
 .avail[data-state=reserved],.avail[data-state=taken]{color:var(--unavail)}
-#f-join .avail + .help{margin-top:6px}
-#f-join button[type=submit]{margin-top:24px}
+.drawer button[type=submit]{margin-top:24px}
 .status{font-size:14px;min-height:1.5em;color:var(--ink)!important}
+.status[data-state=error]{color:var(--unavail)!important}
+.drawer .field-err{scroll-margin-bottom:84px;margin:8px 0 0;font-size:14.5px;line-height:1.5;color:var(--unavail)}
+.field-err:empty{display:none}
+.send-date input[aria-invalid=true]{border-color:var(--unavail)}
 
 @media (max-width:960px){
   .buy{grid-template-columns:1fr}
-  .buy-media{aspect-ratio:4/3;max-height:440px}
-  .buy-media img{object-position:50% 30%}
+  .buy-media{min-height:0;height:clamp(420px,68vw,640px)}
   .rail{padding-top:32px;padding-bottom:56px}
   .rail-inner{position:static}
   .rail .includes{order:5;margin-top:36px}
   .rail .handle{order:6}
-  .book{grid-template-columns:1fr}
+  .book-grid{grid-template-columns:1fr}
   .book figure,.book-copy{grid-column:1 / -1;grid-row:auto}
+  .charter h2,.charter .charter-statement{grid-column:1 / -1}
   .articles{grid-template-columns:1fr;row-gap:40px}
   .articles p{max-width:48ch}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:600px){
   .bar{padding:10px var(--gutter)}
@@ -241,16 +259,28 @@ dialog.drawer.is-shown::backdrop{opacity:1}
   .hero p{font-size:16px}
   .hero-copy{bottom:84px;right:var(--gutter)}
   .hint{bottom:28px}
-  .buy-media{aspect-ratio:16/11;max-height:300px}
+  .buy-media{height:auto;aspect-ratio:1/1}
   .rail h2{font-size:30px}
-  .slides{aspect-ratio:4/5}
+  .slides{height:auto;aspect-ratio:4/5}
+  .slide{align-items:flex-start;justify-content:center!important}
+  .frame{height:auto;width:88%;margin-top:4px}
+  .slide:nth-child(2) .frame,.slide:nth-child(3) .frame,.slide:nth-child(5) .frame{width:68%}
+  .slide:nth-child(n) .big{font-size:96px;bottom:6px;top:auto!important}
+  .slide:nth-child(odd) .big{left:18px;right:auto}
+  .slide:nth-child(even) .big{right:18px;left:auto}
   .gallery-foot{flex-direction:column;gap:8px}
   .gallery-nav{margin-left:-12px}
-  .steps{grid-template-columns:1fr;row-gap:28px}
-  .steps p{font-size:21px}
   .price{margin-bottom:24px}
   fieldset{margin-bottom:24px}
-  dialog.drawer{margin:auto 0 0 0;width:100%;height:auto;max-height:90svh;border-left:0;border-top:1px solid var(--border)}
+  dialog.drawer{margin:auto 0 0 0;width:100%;height:fit-content;max-height:88dvh;overflow-y:auto;border-left:0;border-top:1px solid var(--border)}
+  .drawer-inner{min-height:0;gap:10px;padding:16px 20px 24px}
+  .drawer-head{margin-bottom:0}
+  .drawer h2{font-size:28px}
+  .summary div{padding:8px 0}
+  .when-opts{gap:20px}
+  .when{margin-top:4px}
+  fieldset.when{margin-bottom:0}
+  .drawer-inner button[type=submit]{position:sticky;bottom:12px;z-index:2;margin-top:24px}
   dialog.drawer{transform:translateY(100%)}
 }
 @media (max-width:360px){ .bar nav{gap:10px;font-size:14px} .mark{font-size:19px} }
@@ -270,7 +300,7 @@ dialog.drawer.is-shown::backdrop{opacity:1}
 </head>
 <body>
 <header class="bar">
-  <a class="mark" href="#top" aria-label="US G3 home">USG³</a>
+  <a class="mark" href="#top" aria-label="USG³ home">USG³</a>
   <nav aria-label="Main">
     <a class="navlink" href="#membership">Membership</a>
     <a class="navlink" href="#charter">The charter</a>
@@ -288,7 +318,7 @@ dialog.drawer.is-shown::backdrop{opacity:1}
     <div class="hero-copy">
       <h1 id="hero-title">The group plays by the book</h1>
       <p>For the love of golf, the pleasure of good company, and the stories that outlast the scorecard.</p>
-      <p class="offer">$89 membership: hat, printed Book of Games, and your permanent handle. One-time purchase, no subscription.</p>
+      <p class="offer">$89 one-time membership: hat, pocket Book of Games, and your permanent handle.</p>
       <a class="btn btn-light" href="#membership">Join the group</a>
     </div>
   </section>
@@ -303,7 +333,6 @@ dialog.drawer.is-shown::backdrop{opacity:1}
         <h2 id="bundle-title">G3 Membership Bundle</h2>
         <p class="price">$89</p>
         <p class="once">One-time purchase. No subscription.</p>
-        <p class="society">USG³ is the US Golf and Gambling Group.</p>
         <fieldset>
           <legend>Hat color</legend>
           <div class="swatches">
@@ -314,37 +343,26 @@ dialog.drawer.is-shown::backdrop{opacity:1}
           <p class="note" id="color-note" aria-live="polite">Forest green with white embroidery.</p>
         </fieldset>
         <ul class="includes">
+          <li>Membership in the US Golf and Gambling Group</li>
           <li>G3 hat with crossed-clubs G³ embroidery, in Blue, White, or Green</li>
-          <li>A personalized physical certificate</li>
+          <li>A personalized physical certificate with your name and handle</li>
           <li>The pocket-sized Book of Games, roughly a dozen games</li>
-          <li>A permanent, locked G3 member handle</li>
+          <li>A permanent, locked member handle</li>
           <li>Access to the members-only shop: extra hats, apparel, and future drops</li>
         </ul>
-        <p class="handle">You choose your handle at checkout. Once claimed, it is never reissued.</p>
+        <p class="handle">Choose your handle at checkout, receive your kit, and unlock the members-only shop for future drops. Handles are permanent and never reissued.</p>
         <button class="btn btn-primary" type="button" data-open="d-join">Join the group</button>
         <button class="gift" type="button" data-open="d-gift">Gift a membership</button>
-        <p class="gift-note">Give the $89 welcome kit to a partner or friend. They pick their own permanent handle when they redeem, and you can send it now or on a date you choose.</p>
+        <p class="gift-note">Give the bundle to a partner or friend. They pick their own permanent handle when they redeem, and you can send it now or on a date you choose.</p>
       </div>
     </div>
   </section>
 
-  <section class="how" id="how" aria-labelledby="how-title">
-    <div class="how-inner">
-      <h2 id="how-title">How it works</h2>
-      <ol class="steps">
-        <li><span class="numeral">1</span><p>Pick your permanent @handle</p></li>
-        <li><span class="numeral">2</span><p>Order the $89 welcome kit (one time, no subscription)</p></li>
-        <li><span class="numeral">3</span><p>Receive your hat, pocket Book of Games, and personalized certificate</p></li>
-        <li><span class="numeral">4</span><p>Unlock the members&#8209;only store for future hats and drops</p></li>
-      </ol>
-    </div>
-  </section>
-
   <section class="charter" id="charter" aria-labelledby="charter-title">
-    <div class="charter-inner">
+    <div class="wrap">
       <div class="charter-head">
-        <h2 id="charter-title">The charter</h2>
-        <p class="charter-statement">Golf is the game. Your character on the course is your reputation and that's not a game.</p>
+        <h2 class="sec-h" id="charter-title">The charter</h2>
+        <p class="charter-statement">Golf is the game. Your character on the course is your reputation and that’s not a game.</p>
       </div>
       <ol class="articles">
         <li><span class="numeral">I</span><h3>Respect the game</h3><p>Play honestly. Care for the course, observe its rules, and leave the green ready for those who follow.</p></li>
@@ -355,19 +373,19 @@ dialog.drawer.is-shown::backdrop{opacity:1}
   </section>
 
   <section class="gallery" id="gallery" aria-labelledby="gallery-title" aria-roledescription="carousel">
-    <div class="gallery-inner">
-      <div class="gallery-head"><h2 id="gallery-title">From the course</h2></div>
-      <div class="slides" id="slides">
-        <figure class="slide is-active" data-title="The $89 bundle" data-desc="Hat, pocket Book of Games, and personalized certificate photographed&nbsp;together" aria-hidden="false"><div class="ph-label">Real photograph to come</div></figure>
-        <figure class="slide" data-title="On the course, hat on" data-desc="Members wearing the G³ hat out on the links" aria-hidden="true"><div class="ph-label">Real photograph to come</div></figure>
-        <figure class="slide" data-title="Hat front and back" data-desc="Close-up of the crossed-clubs G³ stitch and back detail" aria-hidden="true"><div class="ph-label">Real photograph to come</div></figure>
-        <figure class="slide" data-title="Book of Games in the bag" data-desc="Pocket book in a golf bag, pages closed" aria-hidden="true"><div class="ph-label">Real photograph to come</div></figure>
-        <figure class="slide" data-title="Personalized certificate" data-desc="Member's name and handle, ready for the wall" aria-hidden="true"><div class="ph-label">Real photograph to come</div></figure>
-        <figure class="slide" data-title="Gifting the kit" data-desc="Buying the welcome bundle for a partner or friend" aria-hidden="true"><div class="ph-label">Real photograph to come</div></figure>
+    <div class="wrap">
+      <h2 class="sec-h" id="gallery-title">From the course</h2>
+      <div class="slides" id="slides" tabindex="0" role="group" aria-label="Photo placeholders. Use the left and right arrow keys or swipe to move between them.">
+        <figure class="slide is-active" data-title="The bundle" data-desc="Hat, pocket Book of Games, and personalized certificate photographed&nbsp;together" aria-hidden="false"><span class="big" aria-hidden="true">01</span><div class="frame"><p class="f-ratio">Real photograph to come, 3:2 landscape</p><p class="f-title">The bundle</p><p class="f-brief">Overhead flat-lay in window light: hat, Book of Games, and certificate together.</p></div></figure>
+        <figure class="slide" data-title="On the course, hat on" data-desc="Members wearing the G³ hat out on the links" aria-hidden="true"><span class="big" aria-hidden="true">02</span><div class="frame"><p class="f-ratio">Real photograph to come, 4:5 portrait</p><p class="f-title">On the course, hat on</p><p class="f-brief">Golfers mid-round in natural light, hats on, caught between shots.</p></div></figure>
+        <figure class="slide" data-title="Hat front and back" data-desc="Close-up of the crossed-clubs G³ stitch and back detail" aria-hidden="true"><span class="big" aria-hidden="true">03</span><div class="frame"><p class="f-ratio">Real photograph to come, 1:1 square</p><p class="f-title">Hat front and back</p><p class="f-brief">Tight on the embroidery, then the back of the hat. Soft side light.</p></div></figure>
+        <figure class="slide" data-title="Book of Games in the bag" data-desc="Pocket book in a golf bag, pages closed" aria-hidden="true"><span class="big" aria-hidden="true">04</span><div class="frame"><p class="f-ratio">Real photograph to come, 16:9 wide</p><p class="f-title">Book of Games in the bag</p><p class="f-brief">The book tucked into the bag, cover closed so no page is readable.</p></div></figure>
+        <figure class="slide" data-title="Personalized certificate" data-desc="Member’s name and handle, ready for the wall" aria-hidden="true"><span class="big" aria-hidden="true">05</span><div class="frame"><p class="f-ratio">Real photograph to come, 3:4 portrait</p><p class="f-title">Personalized certificate</p><p class="f-brief">A sample name and handle, framed and hung on a plain wall.</p></div></figure>
+        <figure class="slide" data-title="Gifting the kit" data-desc="Giving the bundle to a partner or friend" aria-hidden="true"><span class="big" aria-hidden="true">06</span><div class="frame"><p class="f-ratio">Real photograph to come, 4:3 landscape</p><p class="f-title">Gifting the kit</p><p class="f-brief">Two people and one bundle at the moment it is handed over.</p></div></figure>
       </div>
       <div class="gallery-foot">
         <div class="gallery-caption" aria-live="polite">
-          <p class="cap-title" id="gal-title">The $89 bundle</p>
+          <p class="cap-title" id="gal-title">The bundle</p>
           <p class="cap-desc" id="gal-desc">Hat, pocket Book of Games, and personalized certificate photographed&nbsp;together</p>
         </div>
         <div class="gallery-nav">
@@ -380,10 +398,12 @@ dialog.drawer.is-shown::backdrop{opacity:1}
   </section>
 
   <section class="book" aria-labelledby="book-title">
-    <figure><img src="images/bw-fairway.jpg" alt="A misty links fairway with a weathered wooden flagstick" width="2400" height="1350" loading="lazy"></figure>
-    <div class="book-copy">
-      <h2 id="book-title">The games stay in the book</h2>
-      <p>The pocket-sized Book of Games, about 60% of a notebook, holds roughly a dozen games. They never appear on this site or in an app. You learn them on the course, with the book in your bag and the group around you.</p>
+    <div class="wrap book-grid">
+      <figure><img src="images/bw-fairway.jpg" alt="A misty links fairway with a weathered wooden flagstick" width="2400" height="1350" loading="lazy"></figure>
+      <div class="book-copy">
+        <h2 class="sec-h" id="book-title">The games stay in the book</h2>
+        <p>The pocket-sized Book of Games, about 60% of a notebook, holds roughly a dozen games. They never appear on this site. You learn them on the course, with the book in your bag and the group around you.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -402,8 +422,8 @@ dialog.drawer.is-shown::backdrop{opacity:1}
     </div>
     <label for="handle">Your permanent handle</label>
     <div class="field"><span aria-hidden="true">@</span><input id="handle" name="handle" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="yourname" aria-describedby="handle-avail handle-help" autofocus></div>
-    <p class="avail" id="handle-avail" data-state="empty" aria-live="polite">Choose a handle (3 to 20 letters, numbers, or underscores).</p>
-    <p class="help" id="handle-help">Letters, numbers, and underscores. Your handle locks permanently at checkout and is never reissued.</p>
+    <p class="avail" id="handle-avail" data-state="empty" aria-live="polite"></p>
+    <p class="help" id="handle-help">Use 3 to 20 letters, numbers, or underscores. Your handle locks permanently at checkout and is never reissued.</p>
     <button class="btn btn-primary" type="submit" disabled>Continue to checkout</button>
     <p class="status" role="status" aria-live="polite"></p>
   </form>
@@ -412,12 +432,12 @@ dialog.drawer.is-shown::backdrop{opacity:1}
 <dialog class="drawer" id="d-gift" aria-labelledby="d-gift-title">
   <form class="drawer-inner" id="f-gift" novalidate>
     <div class="drawer-head"><h2 id="d-gift-title">Gift a membership</h2><button class="close" type="button" data-close>Close</button></div>
-    <p>The $89 bundle ships with a redemption card. Your recipient claims their own permanent handle when they redeem, so you never have to guess it.</p>
+    <p>The bundle ships with a redemption card. Your recipient picks their own permanent handle when they redeem, so you never have to guess it.</p>
     <div class="summary">
       <div><span>G3 Membership Bundle</span><span class="num">$89</span></div>
       <div><span>Hat color</span><span data-color-label>Green</span></div>
     </div>
-    <label for="gift-name">Recipient's name, for the card</label>
+    <label for="gift-name">Recipient’s name, for the card</label>
     <div class="field plain"><input id="gift-name" name="recipient" autocomplete="off" placeholder="First and last name" autofocus></div>
     <fieldset class="when">
       <legend>When to send</legend>
@@ -427,7 +447,8 @@ dialog.drawer.is-shown::backdrop{opacity:1}
       </div>
       <div class="send-date" id="send-date" hidden>
         <label for="gift-date">Send on</label>
-        <input type="date" id="gift-date" name="send_date">
+        <input type="date" id="gift-date" name="send_date" aria-describedby="gift-date-err">
+        <p class="field-err" id="gift-date-err" aria-live="polite"></p>
       </div>
     </fieldset>
     <button class="btn btn-primary" type="submit">Continue to checkout</button>
@@ -452,7 +473,7 @@ const LINKS_VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const LINKS_SCENE = `
 precision highp float;
 uniform vec2 uRes; uniform float uT; uniform vec3 uSun; uniform vec3 uMoon; uniform float uDusk;
-uniform vec3 uGust; uniform vec2 uGDir; uniform vec3 uRo; uniform vec3 uFw; uniform vec3 uFlag; uniform vec2 uBend; uniform float uW; uniform vec3 uMetA; uniform vec3 uMetB; uniform float uMetP; uniform vec3 uMoon2; uniform vec4 uBoat; uniform vec4 uLh; uniform vec2 uBeam;
+uniform vec3 uGust; uniform vec2 uGDir; uniform vec3 uRo; uniform vec3 uRoS; uniform vec3 uFwS; uniform vec3 uFw; uniform vec3 uFlag; uniform vec2 uBend; uniform float uW; uniform vec3 uMetA; uniform vec3 uMetB; uniform float uMetP; uniform vec3 uMoon2; uniform vec4 uBoat; uniform vec4 uLh; uniform vec2 uBeam;
 uniform vec4 uFly[16]; uniform vec4 uDf[4]; uniform vec4 uDfA[4]; uniform vec4 uBird[5];
 const vec3 F = vec3(3.4, 1.2, -4.2);
 const vec2 WD = vec2(0.949, -0.316);
@@ -680,17 +701,22 @@ void main(){
     vec3 rf = reflect(rd, n); rf.y = abs(rf.y);
     float fr = .30 + .70 * pow(1. - max(dot(-rd, n), 0.), 3.);
     col = mix(vec3(.17, .22, .26) * (amb + .25), sky(rf, 0.), fr);
-    float sp = vn(x * 2.3 + vec2(uT * .5, -uT * .3)) * vn(x * 5.1 - vec2(uT * .7, uT * .2)); sp = sp * sp * 5.;
-    vec3 ra = normalize(rf * vec3(1., .3, 1.));
+    vec3 fwS = normalize(uFwS); vec3 rtS = normalize(vec3(-fwS.z, 0., fwS.x)); vec3 upS = cross(rtS, fwS);
+    vec3 rdS = normalize(uv.x * rtS + uv.y * upS + 3.6 * fwS);
+    float tS = rdS.y < -.0005 ? (SEA - uRoS.y) / rdS.y : tSea; vec2 xS = (uRoS + rdS * tS).xz;
+    vec3 nS = normalize(vec3(vn(xS * .6 + uT * .3) - .5, 7., vn(xS * .6 + 7. - uT * .25) - .5));
+    vec3 rfS = reflect(rdS, nS); rfS.y = abs(rfS.y);
+    float sp = vn(xS * 2.3 + vec2(uT * .5, -uT * .3)) * vn(xS * 5.1 - vec2(uT * .7, uT * .2)); sp = sp * sp * 5.;
+    vec3 ra = normalize(rfS * vec3(1., .3, 1.));
     float ds = max(dot(ra, normalize(uSun * vec3(1., .3, 1.))), 0.); float ls = pow(ds, 260.) + .10 * pow(ds, 70.);
     float dm = max(dot(ra, normalize(uMoon * vec3(1., .3, 1.))), 0.); float lm = pow(dm, 260.) + .3 * pow(dm, 70.);
-    vec2 pc = vec2(atan(x.x - ro.x, -(x.y - ro.z)) * 230., log(tSea) * 9.);
+    vec2 pc = vec2(atan(xS.x - uRoS.x, -(xS.y - uRoS.z)) * 230., log(tS) * 9.);
     vec2 ci = floor(pc), cf = fract(pc); float rr = h21(ci + 9.);
     vec2 jc = cf - .5 - (vec2(h21(ci + 2.), h21(ci + 4.)) - .5) * .5;
     float tk2 = pow(max(sin(uT * (1.8 + 4.5 * rr) + rr * 60.), 0.), 12.) * step(.3, rr) * exp(-dot(jc, jc) / .05);
     seaGl = sunCol * smoothstep(-.03, .03, uSun.y) * (.35 + .65 * sunI) * ls * (.30 + 2.6 * sp + 7. * tk2) * .95;
     seaGl += moonCol * night * smoothstep(-.02, .05, uMoon.y) * lm * (.5 + 2.8 * sp + 7. * tk2) * 1.1;
-    vec2 rdh = normalize(rd.xz);
+    vec2 rdh = normalize(rdS.xz);
     seaGl += sunCol * sunI * (sp * .22 + tk2 * .9) * pow(.5 + .5 * dot(rdh, sunH.xz), 5.);
     seaGl += moonCol * moonI * tk2 * 1.1 * pow(.5 + .5 * dot(rdh, moonH.xz), 6.);
     float cs = cloudSh(x); seaGl *= 1. - .4 * cs; col *= 1. - .15 * cs * clamp(sunI + moonI, 0., 1.);
@@ -945,7 +971,7 @@ class Component extends DCLogic {
     const yaw = yaw0 + this.px * 0.012, pitch = -0.042 + this.py * 0.007;
     const fw = [Math.sin(yaw), pitch, -Math.cos(yaw)];
     const ro = [this.px * 0.12, 3.55 + this.py * 0.04, 6.5];
-    return { asp, yaw0, fw, ro };
+    return { asp, yaw0, fw, ro, fwS: [Math.sin(yaw0), -0.042, -Math.cos(yaw0)], roS: [0, 3.55, 6.5] };
   }
   life(dt, sy) {
     const T = this.time, G = LINKS_GEO, ss = G.ss;
@@ -1057,7 +1083,7 @@ class Component extends DCLogic {
     { const T = this.time; const bx = (((-62 + 0.3 * T + 95) % 150) + 150) % 150 - 95;
       gl.uniform4f(u.uBoat, bx, -1.6 + 0.12 * Math.sin(T * 0.7), -255 + 10 * Math.sin(T * 0.01), LINKS_GEO.ss(0.0, -0.07, sun[1])); }
     gl.uniform1f(u.uDusk, this.dusk); gl.uniform3f(u.uGust, this.gp[0], this.gp[1], this.gs);
-    gl.uniform2f(u.uGDir, this.gd[0], this.gd[1]); gl.uniform3f(u.uRo, cam.ro[0], cam.ro[1], cam.ro[2]);
+    gl.uniform2f(u.uGDir, this.gd[0], this.gd[1]); gl.uniform3f(u.uRo, cam.ro[0], cam.ro[1], cam.ro[2]); gl.uniform3f(u.uRoS, cam.roS[0], cam.roS[1], cam.roS[2]); gl.uniform3f(u.uFwS, cam.fwS[0], cam.fwS[1], cam.fwS[2]);
     gl.uniform3f(u.uFw, cam.fw[0], cam.fw[1], cam.fw[2]); gl.uniform3f(u.uFlag, this.phi, Math.max(0, Math.min(1, this.fs)), this.flagPh % 6283.185);
     const bend = (0.01 + 0.07 * this.fs) * (1 + 0.1 * Math.sin(this.time * 1.3));
     gl.uniform2f(u.uBend, Math.cos(this.phi) * bend, Math.sin(this.phi) * bend); gl.uniform1f(u.uW, 0.25 + 0.75 * this.wb / 0.7);
@@ -1204,7 +1230,7 @@ class LiveHero extends Component {
     if (v === null) return;
     e.preventDefault(); c.setSun(v); fade();
   });
-  tod.addEventListener('click', () => c.setSun(c.elT >= 2 ? -9 : 16));
+  tod.addEventListener('click', () => c.setSun(c.elT >= 2 ? -9 : 7));
   cv.addEventListener('webglcontextlost', (e) => {
     e.preventDefault(); c.paused = true;
     if (c.raf2) cancelAnimationFrame(c.raf2); c.raf2 = 0;
@@ -1288,16 +1314,18 @@ class LiveHero extends Component {
     d.addEventListener('click', (e) => { if (e.target === d) closeDrawer(d); });
     d.querySelectorAll('[data-close]').forEach((x) => x.addEventListener('click', () => closeDrawer(d)));
     d.addEventListener('cancel', (e) => { e.preventDefault(); closeDrawer(d); });
-    d.addEventListener('close', () => { d.classList.remove('is-shown', 'is-closing'); const s = d.querySelector('.status'); if (s) s.textContent = ''; });
+    d.addEventListener('close', () => { d.classList.remove('is-shown', 'is-closing'); const s = d.querySelector('.status'); if (s) { s.textContent = ''; delete s.dataset.state; } const ge = d.querySelector('.field-err'); if (ge) ge.textContent = ''; });
   });
 
 
   // Gift: send immediately or schedule a date
-  const sendDate = document.getElementById('send-date'), giftDate = document.getElementById('gift-date');
+  const sendDate = document.getElementById('send-date'), giftDate = document.getElementById('gift-date'), giftErr = document.getElementById('gift-date-err');
+  giftDate.addEventListener('input', () => { giftErr.textContent = ''; giftDate.removeAttribute('aria-invalid'); });
   const today = new Date(); today.setDate(today.getDate() + 1);
   giftDate.min = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
   document.querySelectorAll('input[name="when"]').forEach((r) => r.addEventListener('change', () => {
     sendDate.hidden = r.value !== 'date' || !r.checked;
+    giftErr.textContent = ''; giftDate.removeAttribute('aria-invalid');
     if (!sendDate.hidden) giftDate.focus();
   }));
 
@@ -1314,6 +1342,29 @@ class LiveHero extends Component {
   };
   document.getElementById('gal-prev').addEventListener('click', () => showSlide(galIdx - 1));
   document.getElementById('gal-next').addEventListener('click', () => showSlide(galIdx + 1));
+  const galSection = document.getElementById('gallery'), slidesEl = document.getElementById('slides');
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+    if (document.querySelector('dialog[open]')) return;
+    const a = document.activeElement;
+    const inGallery = galSection.contains(a);
+    if (!inGallery) {
+      if (a && a !== document.body && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.getAttribute('role') === 'slider')) return;
+      const r = galSection.getBoundingClientRect();
+      if (!(r.top < innerHeight * 0.55 && r.bottom > innerHeight * 0.45)) return;
+    }
+    e.preventDefault();
+    showSlide(galIdx + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  let tx = 0, ty = 0, tracking = false;
+  slidesEl.addEventListener('touchstart', (e) => { if (e.touches.length !== 1) { tracking = false; return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true; }, { passive: true });
+  slidesEl.addEventListener('touchend', (e) => {
+    if (!tracking) return; tracking = false;
+    const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2) showSlide(galIdx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  slidesEl.addEventListener('touchcancel', () => { tracking = false; });
 
   // Smooth eased section scrolling for in-page links
   let scrollRaf = 0;
@@ -1359,11 +1410,11 @@ class LiveHero extends Component {
   function checkHandle() {
     const v = handle.value;
     let state, msg;
-    if (!v) { state = 'empty'; msg = 'Choose a handle (3 to 20 letters, numbers, or underscores).'; }
-    else if (v.length < 3) { state = 'short'; msg = 'Handle must be at least 3 characters.'; }
+    if (!v) { state = 'empty'; msg = ''; }
+    else if (v.length < 3) { state = 'short'; msg = 'Handles need at least 3 characters.'; }
     else if (RESERVED.has(v)) { state = 'reserved'; msg = '@' + v + ' is reserved.'; }
     else if (TAKEN.has(v)) { state = 'taken'; msg = '@' + v + ' is already taken.'; }
-    else { state = 'available'; msg = '@' + v + ' is available'; }
+    else { state = 'available'; msg = '@' + v + ' is available.'; }
     handleOk = state === 'available';
     avail.dataset.state = state;
     if (avail.textContent !== msg) avail.textContent = msg;
@@ -1376,7 +1427,7 @@ class LiveHero extends Component {
     clearTimeout(availTimer);
     availTimer = setTimeout(checkHandle, 180);
   });
-  const status = (f, msg) => { f.querySelector('.status').textContent = msg; };
+  const status = (f, msg, err) => { const s = f.querySelector('.status'); s.textContent = msg; if (err) s.dataset.state = 'error'; else delete s.dataset.state; };
   document.getElementById('f-join').addEventListener('submit', (e) => {
     e.preventDefault();
     clearTimeout(availTimer);
@@ -1387,14 +1438,15 @@ class LiveHero extends Component {
   document.getElementById('f-gift').addEventListener('submit', (e) => {
     e.preventDefault(); const when = e.target.querySelector('input[name=when]:checked').value;
       const dt = document.getElementById('gift-date').value;
-      if (when === 'date' && !dt) { status(e.target, 'Choose the date to send the gift.'); document.getElementById('gift-date').focus(); return; }
+      status(e.target, ''); giftErr.textContent = ''; giftDate.removeAttribute('aria-invalid');
+      if (when === 'date' && (!dt || dt < giftDate.min)) { giftErr.textContent = !dt ? 'Choose the date to send the gift.' : 'Choose a date from tomorrow onward.'; giftDate.setAttribute('aria-invalid', 'true'); giftDate.focus(); giftErr.scrollIntoView({ block: 'nearest' }); return; }
       if (when === 'date') { const d = new Date(dt + 'T00:00:00'); status(e.target, 'Checkout opens next. The redemption card is scheduled for ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '.'); }
       else status(e.target, 'Checkout opens next. The redemption card ships with the bundle.');
   });
   document.getElementById('f-signin').addEventListener('submit', (e) => {
     e.preventDefault();
     const em = document.getElementById('signin-email');
-    if (!em.value || !em.checkValidity()) { status(e.target, 'Enter the email you joined with.'); em.focus(); return; }
+    if (!em.value || !em.checkValidity()) { status(e.target, 'Enter the email you joined with.', true); em.focus(); return; }
     status(e.target, 'If that email belongs to a member, a 6-digit code is on its way.');
   });
 })();

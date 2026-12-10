@@ -76,7 +76,7 @@ h1,h2,h3,a,p,li,span,legend,label,button,input{font-style:normal}
 .hero{position:relative;height:100svh;min-height:700px;max-height:980px;overflow:hidden;color:var(--on-photo);background:linear-gradient(180deg,#2E3A4C 0%,#8C7F7C 44%,#4A4F45 58%,#2B2F28 100%);touch-action:pan-y}
 .hero .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
 #sky{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sky-zone{position:absolute;inset:0 0 44% 0;z-index:2;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sky-zone{position:absolute;inset:0 0 44% 0;z-index:2;touch-action:none;user-select:none;-webkit-user-select:none}
 .hero,.hero canvas,.bar,.bar *{-webkit-user-select:none;user-select:none}
 html.dragging-sky,html.dragging-sky *{-webkit-user-select:none!important;user-select:none!important}
 .sky-zone:focus-visible{outline:2px solid #FFFFFF;outline-offset:-6px}
@@ -93,6 +93,10 @@ html[data-theme="light"] .hero::before{opacity:0}
 .is-touch .tod{display:inline-flex}
 .is-touch .hint{display:none}
 .no-webgl #sky,.no-webgl .sky-zone,.no-webgl .hint,.no-webgl .tod{display:none!important}
+.hero-down{position:absolute;z-index:4;left:50%;bottom:max(6px,calc(100% - 100svh + 6px));transform:translateX(-50%);display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#FFFFFF;opacity:.8;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55));transition:opacity .2s ease;-webkit-tap-highlight-color:transparent}
+.hero-down svg{display:block}
+@media (hover:hover){.hero-down:hover{opacity:1}}
+.hero-down:active{opacity:.55}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;font:500 15px/1 var(--font);border:1px solid transparent;border-radius:0;cursor:pointer;text-decoration:none;transition:background-color var(--t),color var(--t),border-color var(--t)}
 .btn-light{background:var(--photo-btn-bg);color:var(--photo-btn-fg)}
@@ -254,7 +258,7 @@ dialog.drawer.is-shown::backdrop{opacity:1}
   .bar{padding:10px var(--gutter)}
   .mark{font-size:21px}
   .bar nav{gap:14px;font-size:15px}
-  .hero{min-height:620px}
+  .hero{min-height:min(620px,100svh)}
   .hero h1{font-size:44px}
   .hero p{font-size:16px}
   .hero-copy{bottom:84px;right:var(--gutter)}
@@ -315,6 +319,7 @@ dialog.drawer.is-shown::backdrop{opacity:1}
     <div class="sky-zone" id="sky-zone" tabindex="0" role="slider" aria-label="Time of day" aria-valuemin="0" aria-valuemax="100" aria-valuenow="31" aria-valuetext="Dawn"></div>
     <div class="hint" id="hint">Drag the sky to move the sun and moon</div>
     <button class="tod" id="tod" type="button">Show daylight</button>
+    <a class="hero-down" href="#membership" aria-label="Scroll to membership"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 8.25 11 14.75 17.5 8.25" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="hero-copy">
       <h1 id="hero-title">The group plays by the book</h1>
       <p>For the love of golf, the pleasure of good company, and the stories that outlast the scorecard.</p>
@@ -1056,9 +1061,9 @@ class Component extends DCLogic {
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.tex, 0);
     }
-    const er = this.elv * Math.PI / 180, azW = cam.yaw0 - 0.15 + this.az;
+    const er = this.elv * Math.PI / 180, azOff = 0.15 * (cam.asp < 1 ? cam.asp : 1), azW = cam.yaw0 - azOff + this.az;
     const sun = [Math.sin(azW) * Math.cos(er), Math.sin(er), -Math.cos(azW) * Math.cos(er)];
-    const mAz = cam.yaw0 + 0.15 - this.az, mEl = (-1.05 * this.elv - 2.2) * Math.PI / 180;
+    const mAz = cam.yaw0 + azOff - this.az, mEl = (-1.05 * this.elv - 2.2) * Math.PI / 180;
     const moon = [Math.sin(mAz) * Math.cos(mEl), Math.sin(mEl), -Math.cos(mAz) * Math.cos(mEl)];
     this.life(still ? 0 : dt, sun[1]);
     const nightK = 1 - LINKS_GEO.ss(-0.13, 0.03, sun[1]);
@@ -1202,8 +1207,17 @@ class LiveHero extends Component {
   };
   c.onSun = (el) => { setTheme(el); sync(el); };
   c.onDead = () => root.classList.add('no-webgl');
+  // Touch: only a touch that starts on the upper-sky zone (not nav, hero copy, buttons, links) drags the sun/moon.
+  const touchSky = (e) => e.target === zone && !e.target.closest('a, button');
+  let touchId = null;
   hero.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'touch' || e.button !== 0) return;
+    if (e.pointerType === 'touch') {
+      if (touchId !== null || !touchSky(e)) return;
+      h.downRoot(e);
+      if (c.drag) { touchId = e.pointerId; fade(); }
+      return;
+    }
+    if (e.button !== 0) return;
     if (e.target.closest('a, button')) return;
     h.downRoot(e);
     if (c.drag) { fade(); e.preventDefault(); root.classList.add('dragging-sky'); window.getSelection()?.removeAllRanges(); }
@@ -1214,8 +1228,15 @@ class LiveHero extends Component {
   hero.addEventListener('selectstart', (e) => { if (c.drag) e.preventDefault(); });
   document.addEventListener('selectstart', (e) => { if (root.classList.contains('dragging-sky')) e.preventDefault(); });
   zone.addEventListener('mousedown', (e) => e.preventDefault());
-  hero.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') h.move(e); });
-  const end = (e) => { h.up(e); if (document.activeElement === zone && e.pointerType !== undefined) zone.blur(); };
+  hero.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') {
+      if (touchId === null || e.pointerId !== touchId || !c.drag) return;
+      if (e.cancelable) e.preventDefault();
+    }
+    h.move(e);
+  }, { passive: false });
+  zone.addEventListener('touchmove', (e) => { if (touchId !== null && c.drag && e.cancelable) e.preventDefault(); }, { passive: false });
+  const end = (e) => { if (e.pointerType === 'touch' && e.pointerId !== touchId) return; touchId = null; h.up(e); if (document.activeElement === zone && e.pointerType !== undefined) zone.blur(); };
   hero.addEventListener('pointerup', end);
   hero.addEventListener('pointercancel', end);
   hero.addEventListener('pointerleave', h.leave);
